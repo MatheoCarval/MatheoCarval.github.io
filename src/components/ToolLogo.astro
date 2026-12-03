@@ -1,0 +1,36 @@
+---
+import { Icon } from 'astro-icon/components';
+import { tools } from '../data/stack';
+
+interface Props {
+  id: string;
+  /** 'color' keeps brand colours, 'mono' takes the current text colour. */
+  variant?: 'color' | 'mono';
+  size?: number;
+  class?: string;
+}
+const { id, variant = 'color', size = 32, class: className } = Astro.props;
+const tool = tools[id];
+if (!tool) throw new Error(`Unknown tool id: ${id}`);
+const name = variant === 'mono' ? tool.mono : (tool.color ?? tool.mono);
+// A one-colour logo shown in colour mode takes the brand colour.
+const style = variant === 'color' && !tool.color && tool.brand ? `color:${tool.brand}` : undefined;
+---
+{name ? (
+  <Icon name={name} width={size} height={size} class={className} style={style} aria-hidden="true" />
+) : (
+  <span class:list={['logo-text', className]} style={`--size:${size}px`} aria-hidden="true">{tool.short ?? tool.name}</span>
+)}
+
+<style>
+  .logo-text {
+    display: inline-grid;
+    place-items: center;
+    width: var(--size);
+    height: var(--size);
+    font-weight: 700;
+    font-size: calc(var(--size) * 0.42);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+</style>

@@ -1,0 +1,619 @@
+---
+import '@fontsource-variable/pixelify-sans';
+import '@fontsource-variable/atkinson-hyperlegible-next';
+import Base from '../../layouts/Base.astro';
+import ToolLogo from '../ToolLogo.astro';
+import GameEmbed from '../GameEmbed.astro';
+import Sprite from './Sprite.astro';
+import { hero, heroBlink, heroPalette, icons, iconPalette } from './art';
+import { type Lang, type T, tr, otherLangPath } from '../../data/i18n';
+import { profile, spokenLanguages, proofs, path, interests } from '../../data/profile';
+import { jobs, jobTools, byTeam, tracks } from '../../data/experience';
+import { projects } from '../../data/projects';
+import { groups as skillGroups, tools, usedIn, methods } from '../../data/stack';
+import { copy } from '../../data/copy';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = (v: T) => tr(v, lang);
+/** Lowercases only the first letter, so names inside the text keep their capitals. */
+const lcFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
+const base = lang === 'en' ? '/pixel/' : '/pixel/fr/';
+
+const [mainJob, ...otherJobs] = jobs;
+const groups = byTeam(mainJob);
+
+const featured = projects[0];
+const school = projects.slice(1).filter((p) => !p.small);
+const small = projects.filter((p) => p.small);
+
+/** Where the tool was used, or '' when no job or project on this page shows it. */
+const tip = (id: string) => usedIn(id).map(t).join(', ');
+---
+<Base
+  lang={lang}
+  title={`${profile.name} · ${t(profile.role)}`}
+  description={t(profile.pitch)}
+  alternates={{ en: '/pixel/', fr: '/pixel/fr/' }}
+  themeColor="#102823"
+>
+  <div class="px-site">
+    <a class="skip" href="#main">{t(copy.skip)}</a>
+
+    <header class="top wrap">
+      <a class="brand" href={base}>
+        <Sprite rows={hero.slice(0, 10)} palette={heroPalette} scale={2.4} />
+        <span>{profile.name}</span>
+      </a>
+      <nav aria-label="Sections">
+        <a href="#experience">{t(copy.nav.experience)}</a>
+        <a href="#projects">{t(copy.nav.projects)}</a>
+        <a href="#skills">{t(copy.nav.skills)}</a>
+        <a href="#path">{t(copy.nav.path)}</a>
+        <a class="pbtn small gold" href="#contact">{t(copy.nav.contact)}</a>
+        <a class="pbtn small" href={otherLangPath('pixel', lang)} hreflang={lang === 'en' ? 'fr' : 'en'} aria-label={t(copy.nav.switchLabel)}>
+          {lang === 'en' ? 'FR' : 'EN'}
+        </a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <!-- Character sheet -->
+      <section class="wrap hero">
+        <div class="sheet panel">
+          <div class="portrait" aria-hidden="true">
+            <div class="sprite">
+              <Sprite rows={hero} palette={heroPalette} scale={12} class="frame-a" />
+              <Sprite rows={heroBlink} palette={heroPalette} scale={12} class="frame-b" />
+            </div>
+            <div class="ground"></div>
+          </div>
+
+          <div class="identity">
+            <p class="class-line">{t(profile.role)}</p>
+            <h1>{profile.name}</h1>
+            <p class="headline">{t(profile.headline)}</p>
+            <p class="intro">{t(profile.intro)}</p>
+            <p class="banner"><span class="banner-dot" aria-hidden="true"></span>{t(profile.availabilityLine)}</p>
+            <div class="actions">
+              <a class="pbtn gold" href={`mailto:${profile.email}`}>{t(copy.cta.email)}</a>
+              <a class="pbtn" href={`#${featured.slug}`}>{t(copy.cta.play)}</a>
+              {profile.cv && <a class="pbtn" href={profile.cv} download>{t(copy.cta.cv)}</a>}
+              {profile.linkedin && <a class="pbtn" href={profile.linkedin} target="_blank" rel="me noopener">{copy.cta.linkedin}</a>}
+              <a class="pbtn" href={profile.github} target="_blank" rel="me noopener">{copy.cta.github}</a>
+            </div>
+          </div>
+
+          <p class="langs"><span class="langs-title">{t(copy.languages)}</span> {spokenLanguages.map((l, i) => (
+            <span class="lang">{i > 0 && ', '}<strong>{t(l.name)}</strong> ({t(l.level)})</span>
+          ))}</p>
+        </div>
+
+        <ul class="achievements" role="list" aria-label={lang === 'en' ? 'In short' : 'En bref'}>
+          {proofs.map((p) => (
+            <li class="achievement">
+              <span class="trophy" aria-hidden="true"><Sprite rows={icons.trophy} palette={iconPalette} scale={4} /></span>
+              <div>
+                <p class="achievement-title">{t(p.title)}</p>
+                <p class="achievement-body">{t(p.body)}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <!-- The two sides of my work, side by side -->
+      <section class="wrap block tracks-block" aria-labelledby="tracks-title">
+        <h2 id="tracks-title">{t(copy.tracks.title)}</h2>
+        <div class="machines">
+          {tracks.map((track) => (
+            <figure class:list={['machine', `machine-${track.id}`]} aria-labelledby={`track-${track.id}`}>
+              <figcaption>
+                <h3 id={`track-${track.id}`}>{t(track.title)}</h3>
+                <p class="machine-where"><span>{t(copy.tracks.where)}</span> {t(track.where)}</p>
+              </figcaption>
+              <ol class="machine-stages" role="list">
+                {track.stages.map((stage, i) => (
+                  <li class="machine-stage">
+                    <p class="machine-label">{t(stage.label)}</p>
+                    <ul role="list">
+                      {stage.items.map((item) => (
+                        <li class="machine-item">
+                          <span class="machine-icon">{item.tool ? <ToolLogo id={item.tool} size={22} /> : <Sprite rows={icons[item.icon ?? 'doc']} palette={iconPalette} scale={2.5} />}</span>
+                          <span class="machine-name">{t(item.name)}{item.note && <span class="machine-note">{t(item.note)}</span>}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    {i < track.stages.length - 1 && <span class="belt" aria-hidden="true"></span>}
+                  </li>
+                ))}
+              </ol>
+            </figure>
+          ))}
+        </div>
+        <p class="machine-note-all">{t(copy.tracks.note)}</p>
+      </section>
+
+      <!-- Experience -->
+      <section id="experience" class="wrap block" aria-labelledby="experience-title">
+        <h2 id="experience-title">{t(copy.experience.title)}</h2>
+
+        <article class="panel job">
+          <header class="job-head">
+            <div>
+              <h3>{mainJob.org}</h3>
+              <p class="job-role">{t(mainJob.role)}</p>
+            </div>
+            <p class="when">{t(mainJob.period)}, {mainJob.place}<br />{t(mainJob.context)}</p>
+          </header>
+          <p class="job-summary">{t(mainJob.summary)}</p>
+
+
+          <h4 class="sub">{t(copy.experience.usedBy)}</h4>
+          <div class="teams">
+            {groups.map((g, i) => (
+              <section class:list={['team', { 'team-main': i === 0 }]} aria-label={t(g.team.label)}>
+                <h5>{t(g.team.label)}</h5>
+                <ul role="list">
+                  {g.items.map((d) => (
+                    <li class:list={['delivery', d.status]}>
+                      <p class="delivery-title">
+                        <Sprite rows={icons[d.status]} palette={iconPalette} scale={2} />
+                        <span>{t(d.title)}</span>
+                        {d.status !== 'live' && <span class="delivery-status">{t(copy.experience.status[d.status])}</span>}
+                      </p>
+                      <p class="delivery-what">{t(d.what)}</p>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </div>
+        </article>
+
+        {otherJobs.map((job) => (
+          <article class="panel job job-small">
+            <header class="job-head">
+              <div>
+                <h3>{job.org}</h3>
+                <p class="job-role">{t(job.role)}</p>
+              </div>
+              <p class="when">{t(job.period)}, {job.place}</p>
+            </header>
+            <p class="job-summary">{t(job.summary)}</p>
+            <ul class="mini-logos" role="list" aria-label={t(copy.experience.tools)}>
+              {jobTools(job).map((id) => <li title={tools[id].name}><ToolLogo id={id} size={20} /><span class="visually-hidden">{tools[id].name}</span></li>)}
+            </ul>
+          </article>
+        ))}
+      </section>
+
+      <!-- Projects -->
+      <section id="projects" class="wrap block" aria-labelledby="projects-title">
+        <h2 id="projects-title">{t(copy.projects.title)}</h2>
+
+        <article class="panel featured" id={featured.slug} aria-labelledby={`${featured.slug}-title`}>
+          {featured.playable && (
+            <GameEmbed
+              class="px-game"
+              url={featured.playable.url}
+              poster={featured.playable.poster}
+              title={t(featured.name)}
+              playLabel={t(copy.projects.play)}
+              hint={`${t(copy.projects.playHint)} ${t(featured.playable.notice)}`}
+            />
+          )}
+          <div class="featured-text">
+            <p class="when">{featured.period && `${t(featured.period)}, `}{t(featured.context)}</p>
+            <h3 id={`${featured.slug}-title`}>{t(featured.name)}</h3>
+            <p class="tagline">{t(featured.tagline)}</p>
+            <ul class="loot" role="list">{featured.highlights.map((m) => <li>{t(m)}</li>)}</ul>
+            <ul class="did" role="list">{[featured.did[0], featured.did[2]].map((d) => <li>{t(d)}</li>)}</ul>
+            <ul class="mini-logos" role="list" aria-label={t(copy.projects.stack)}>
+              {featured.stack.map((id) => <li title={tools[id].name}><ToolLogo id={id} size={20} /><span class="visually-hidden">{tools[id].name}</span></li>)}
+            </ul>
+            <p class="links">{featured.links.map((l) => <a href={l.href} target="_blank" rel="noopener">{t(l.label)}</a>)}</p>
+          </div>
+        </article>
+
+        <h3 class="sub-title">{t(copy.projects.school)}</h3>
+        <div class="quests">
+          {school.map((p) => (
+            <article class="panel quest" id={p.slug} aria-labelledby={`${p.slug}-title`}>
+              <p class="when">{p.period && `${t(p.period)}, `}{t(p.team)}</p>
+              <h4 id={`${p.slug}-title`}>{t(p.name)}</h4>
+              <p class="tagline">{t(p.tagline)}</p>
+              <p class="quest-role"><span>{t(copy.projects.role)}</span> {t(p.role)}</p>
+              <ul class="loot" role="list">{p.highlights.map((m) => <li>{t(m)}</li>)}</ul>
+              <details>
+                <summary>{t(copy.projects.did)}</summary>
+                <ul class="did" role="list">{p.did.map((d) => <li>{t(d)}</li>)}</ul>
+              </details>
+              <div class="quest-foot">
+                <ul class="mini-logos" role="list" aria-label={t(copy.projects.stack)}>
+                  {p.stack.map((id) => <li title={tools[id].name}><ToolLogo id={id} size={20} /><span class="visually-hidden">{tools[id].name}</span></li>)}
+                </ul>
+                {p.links.length > 0
+                  ? <p class="links">{p.links.map((l) => <a href={l.href} target="_blank" rel="noopener">{t(l.label)}</a>)}</p>
+                  : <p class="private">{t(copy.projects.private)}</p>}
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <p class="also-line">
+          <strong>{t(copy.projects.also)}</strong>
+          {small.map((p, i) => (
+            <span id={p.slug}>{i > 0 && '; '}{t(p.name)}: {lcFirst(t(p.tagline))}{p.period && ` (${t(p.period)})`}</span>
+          ))}.
+        </p>
+      </section>
+
+      <!-- Skills as an inventory -->
+      <section id="skills" class="wrap block" aria-labelledby="skills-title">
+        <h2 id="skills-title">{t(copy.skills.title)}</h2>
+        <p class="lede">{t(copy.skills.lede)}</p>
+        <div class="inventory panel">
+          {skillGroups.map((g) => (
+            <div class="bag">
+              <h3>{t(g.label)}</h3>
+              <ul role="list">
+                {g.tools.map((id) => (
+                  <li class="slot" tabindex={tip(id) ? 0 : undefined} aria-describedby={tip(id) ? `ptip-${g.id}-${id}` : undefined}>
+                    <span class="slot-box"><ToolLogo id={id} size={34} /></span>
+                    <span class="slot-name">{tools[id].name}</span>
+                    {tip(id) && <span class="tip" role="tooltip" id={`ptip-${g.id}-${id}`}>{tip(id)}</span>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+          <div class="bag">
+            <h3>{t(copy.skills.methods)}</h3>
+            <ul role="list" class="methods">
+              {methods.map((m) => <li>{t(m.label)}</li>)}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Path as a level map -->
+      <section id="path" class="wrap block" aria-labelledby="path-title">
+        <h2 id="path-title">{t(copy.path.title)}</h2>
+        <ol class="levels" role="list">
+          {path.map((step) => (
+            <li class:list={['level', { goal: step.goal }]}>
+              <span class="level-node" aria-hidden="true"></span>
+              <p class="level-when">{t(step.when)}</p>
+              {step.goal && <p class="level-goal">{t(copy.path.goal)}</p>}
+              <p class="level-title">{t(step.title)}</p>
+              <p class="level-where">{t(step.where)}</p>
+            </li>
+          ))}
+        </ol>
+        <div class="interests">
+          <h3>{t(copy.path.interests)}</h3>
+          <ul role="list">{interests.map((i) => <li>{t(i)}</li>)}</ul>
+        </div>
+      </section>
+
+      <!-- Contact as a dialogue box -->
+      <section id="contact" class="wrap block" aria-labelledby="contact-title">
+        <div class="dialogue">
+          <div class="dialogue-portrait panel" aria-hidden="true">
+            <Sprite rows={hero.slice(0, 11)} palette={heroPalette} scale={7} />
+          </div>
+          <div class="dialogue-box panel">
+            <p class="speaker">{profile.name}</p>
+            <h2 id="contact-title" class="say-title">{t(copy.contact.title)}</h2>
+            <p class="say">{t(copy.contact.body)}</p>
+            <ul class="choices" role="list">
+              <li><a href={`mailto:${profile.email}`}>{t(copy.cta.email)} <span class="dim">{profile.email}</span></a></li>
+              {profile.linkedin && <li><a href={profile.linkedin} target="_blank" rel="me noopener">{copy.cta.linkedin}</a></li>}
+              <li><a href={profile.github} target="_blank" rel="me noopener">{copy.cta.github} <span class="dim">github.com/MatheoCarval</span></a></li>
+              {profile.cv && <li><a href={profile.cv} download>{t(copy.cta.cv)}</a></li>}
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot wrap">
+      <span>© {new Date().getFullYear()} {profile.name}</span>
+      <span>{t(copy.footer.built)}</span>
+    </footer>
+  </div>
+</Base>
+
+<style>
+  .px-site {
+    --night: #102823;
+    --night-2: #0c201c;
+    --panel: #1b2a3a;
+    --panel-2: #24374a;
+    --edge: #07110f;
+    --bone: #efe7d4;
+    --dim: #a9b8b0;
+    --rift: #5ce1f0;
+    --gold: #f5a524;
+    --gold-2: #c97d0c;
+    --leaf: #7fd05a;
+    --line: #2c3e50;
+    --px: 4px;
+    --pixel: 'Pixelify Sans Variable', ui-monospace, monospace;
+    --body: 'Atkinson Hyperlegible Next Variable', 'Segoe UI', system-ui, sans-serif;
+    color-scheme: dark;
+    min-height: 100vh;
+    color: var(--bone);
+    font: 400 17px/1.6 var(--body);
+    background-color: var(--night);
+    background-image:
+      radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.05) 1px, transparent 1.5px),
+      linear-gradient(180deg, var(--night-2), var(--night) 600px);
+    background-size: 16px 16px, 100% 100%;
+  }
+  .px-site :global(a) { color: var(--rift); }
+  .px-site :focus-visible { outline: var(--px) solid var(--gold); outline-offset: var(--px); }
+
+  .wrap { max-width: 1160px; margin-inline: auto; padding-inline: clamp(16px, 4vw, 36px); }
+  .block { padding-block: clamp(56px, 8vw, 96px); }
+
+  .skip { position: absolute; left: 12px; top: -60px; background: var(--gold); color: var(--edge) !important; padding: 8px 12px; z-index: 10; font-family: var(--pixel); }
+  .skip:focus { top: 12px; }
+
+  /* Pixel panel: notched corners drawn with box-shadows. */
+  .panel {
+    position: relative;
+    background: var(--panel);
+    margin: var(--px);
+    box-shadow:
+      0 calc(var(--px) * -1) 0 0 var(--edge),
+      0 var(--px) 0 0 var(--edge),
+      calc(var(--px) * -1) 0 0 0 var(--edge),
+      var(--px) 0 0 0 var(--edge),
+      inset 0 var(--px) 0 0 rgb(255 255 255 / 0.07),
+      inset 0 calc(var(--px) * -1) 0 0 rgb(0 0 0 / 0.28),
+      0 calc(var(--px) * 3) 0 0 rgb(0 0 0 / 0.25);
+  }
+
+  /* Pixel buttons */
+  .pbtn {
+    --face: var(--panel-2);
+    --ink: var(--bone);
+    position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px;
+    margin: var(--px);
+    font: 600 17px/1 var(--pixel); letter-spacing: 0.02em; text-decoration: none;
+    color: var(--ink) !important; background: var(--face);
+    box-shadow:
+      0 calc(var(--px) * -1) 0 0 var(--edge), 0 var(--px) 0 0 var(--edge),
+      calc(var(--px) * -1) 0 0 0 var(--edge), var(--px) 0 0 0 var(--edge),
+      inset 0 calc(var(--px) * -1) 0 0 rgb(0 0 0 / 0.3);
+  }
+  .pbtn:hover { --face: #30485f; }
+  .pbtn:active { transform: translateY(2px); }
+  .pbtn.gold { --face: var(--gold); --ink: #2a1600; }
+  .pbtn.gold:hover { --face: #ffbb45; }
+  .pbtn.small { min-height: 34px; padding: 0 10px; font-size: 15px; }
+
+  /* Header */
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 20px; }
+  .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--bone) !important; font: 600 20px/1 var(--pixel); }
+  .top nav { display: flex; align-items: center; gap: clamp(10px, 2vw, 24px); font: 500 17px/1 var(--pixel); }
+  .top nav a:not(.pbtn) { color: var(--dim); text-decoration: none; }
+  .top nav a:not(.pbtn):hover { color: var(--gold); }
+  @media (max-width: 820px) { .top nav a:not(.pbtn) { display: none; } }
+
+  /* Character sheet */
+  .hero { padding-top: clamp(20px, 4vw, 44px); }
+  .sheet { display: grid; grid-template-columns: auto 1fr; gap: 28px clamp(28px, 4vw, 56px); padding: clamp(24px, 4vw, 48px); }
+  @media (max-width: 760px) { .sheet { grid-template-columns: 1fr; } }
+  .portrait { display: grid; justify-items: center; align-content: start; padding-top: 8px; }
+  .sprite { display: grid; }
+  .sprite :global(svg) { grid-area: 1 / 1; width: 192px; height: 192px; }
+  .sprite :global(.frame-b) { visibility: hidden; }
+  .ground { width: 168px; height: 12px; background: rgb(0 0 0 / 0.35); margin-top: -6px; }
+  @media (max-width: 760px) {
+    .portrait { justify-items: start; }
+    .sprite :global(svg) { width: 128px; height: 128px; }
+    .ground { width: 112px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .sprite { animation: bob 1.2s steps(1) infinite; }
+    .sprite :global(.frame-a) { animation: blink-a 4.2s steps(1) infinite; }
+    .sprite :global(.frame-b) { animation: blink-b 4.2s steps(1) infinite; }
+    .banner-dot { animation: pulse 1s steps(1) infinite; }
+  }
+  @keyframes bob { 0% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+  @keyframes blink-a { 0%, 93% { visibility: visible; } 95%, 100% { visibility: hidden; } }
+  @keyframes blink-b { 0%, 93% { visibility: hidden; } 95%, 100% { visibility: visible; } }
+  @keyframes pulse { 50% { opacity: 0.3; } }
+
+  .class-line { font: 500 18px/1.3 var(--pixel); color: var(--gold); }
+  h1 { font: 700 clamp(46px, 7.4vw, 88px)/0.95 var(--pixel); letter-spacing: 0.01em; margin-top: 8px; text-shadow: 0 var(--px) 0 var(--edge); }
+  .headline { font: 600 clamp(21px, 2.3vw, 28px)/1.25 var(--pixel); margin-top: 18px; color: var(--rift); max-width: 34ch; }
+  .intro { margin-top: 10px; color: var(--dim); }
+  .banner {
+    display: inline-flex; align-items: center; gap: 10px; margin-top: 20px; padding: 10px 14px;
+    font: 600 16px/1.3 var(--pixel); color: var(--bone); background: var(--night-2);
+    box-shadow: inset 0 0 0 2px var(--leaf);
+  }
+  .banner-dot { width: 10px; height: 10px; background: var(--leaf); flex: none; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px 10px; margin-top: 20px; margin-left: calc(var(--px) * -1); }
+
+  .langs { grid-column: 1 / -1; padding-top: 20px; border-top: 2px dashed var(--line); font-size: 15.5px; color: var(--dim); }
+  .langs-title { font: 600 17px/1 var(--pixel); color: var(--gold); margin-right: 10px; }
+  .langs strong { color: var(--bone); font-weight: 600; }
+
+  .achievements { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 28px; }
+  @media (max-width: 900px) { .achievements { grid-template-columns: 1fr; } }
+  .achievement { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: start; padding: 16px 18px; background: var(--night-2); box-shadow: 0 0 0 var(--px) var(--edge), inset 4px 0 0 var(--gold); }
+  .trophy { display: grid; place-items: center; width: 48px; height: 48px; background: var(--panel); box-shadow: 0 0 0 2px var(--edge); }
+  .achievement-title { font: 700 18px/1.2 var(--pixel); color: var(--gold); }
+  .achievement-body { font-size: 15.5px; line-height: 1.5; margin-top: 6px; }
+
+  /* Section titles */
+  h2 { font: 700 clamp(34px, 5vw, 52px)/1 var(--pixel); text-shadow: 0 var(--px) 0 var(--edge); margin-bottom: 28px; }
+  h3 { font: 700 28px/1.1 var(--pixel); }
+  .when { font-size: 14.5px; color: var(--dim); }
+
+  /* Experience */
+  .job { padding: clamp(20px, 3vw, 36px); }
+  .job + .job { margin-top: 28px; }
+  .job-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 28px; align-items: start; }
+  .job-head .when { text-align: right; }
+  @media (max-width: 640px) { .job-head .when { text-align: left; } }
+  .job-role { font: 500 19px/1.3 var(--pixel); color: var(--gold); margin-top: 6px; }
+  .job-summary { font-size: 18px; max-width: 64ch; margin-top: 16px; }
+
+  .tracks-block { padding-bottom: 0; }
+  .machines { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  @media (max-width: 900px) { .machines { grid-template-columns: 1fr; } }
+  .machine { margin: var(--px); padding: clamp(18px, 2.6vw, 26px); background: var(--panel); box-shadow: 0 0 0 var(--px) var(--edge), 0 calc(var(--px) * 3) 0 0 rgb(0 0 0 / 0.25); }
+  .machine figcaption { margin-bottom: 18px; }
+  .machine h3 { font-size: clamp(24px, 2.6vw, 30px); color: var(--gold); }
+  .machine-where { font-size: 14.5px; color: var(--dim); margin-top: 6px; }
+  .machine-where span { font: 600 15px/1 var(--pixel); color: var(--bone); margin-right: 4px; }
+  .machine-stages { display: grid; gap: 30px; }
+  .machine-stage { position: relative; padding: 12px; background: var(--night-2); box-shadow: 0 0 0 3px var(--edge); }
+  .machine-stage:last-child { box-shadow: 0 0 0 3px var(--edge), inset 0 0 0 2px var(--gold); }
+  .machine-label { font: 600 15px/1 var(--pixel); color: var(--gold); margin-bottom: 10px; }
+  .machine-stage > ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+  .machine-item { display: grid; grid-template-columns: 32px 1fr; gap: 8px; align-items: center; }
+  .machine-icon { display: grid; place-items: center; width: 32px; height: 32px; background: var(--bone); color: var(--edge); box-shadow: 0 0 0 2px var(--edge); }
+  .machine-icon :global(.logo-text) { font-family: var(--pixel); width: auto; font-size: 10px; }
+  .machine-name { font-size: 14.5px; line-height: 1.25; font-weight: 600; }
+  .machine-note { display: block; font-weight: 400; font-size: 12.5px; color: var(--dim); }
+  .belt {
+    position: absolute; bottom: -29px; left: 26px; width: 10px; height: 26px;
+    background: repeating-linear-gradient(180deg, var(--rift) 0 6px, transparent 6px 10px);
+  }
+  @media (prefers-reduced-motion: no-preference) { .belt { animation: belt-y 0.6s steps(2) infinite; } }
+  @keyframes belt-y { to { background-position: 0 10px; } }
+  .machine-note-all { font-size: 13px; color: var(--dim); margin-top: 18px; }
+
+  .sub { font: 600 18px/1.2 var(--pixel); margin: 32px 0 14px; }
+  .teams { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+  .team-main { grid-row: span 4; }
+  @media (max-width: 900px) { .teams { grid-template-columns: 1fr; } .team-main { grid-row: auto; } }
+  .team { padding: 16px 18px; background: var(--night-2); box-shadow: inset 0 0 0 2px var(--line); }
+  .team h5 { font: 700 18px/1.2 var(--pixel); color: var(--gold); margin: 0 0 6px; }
+  .delivery { padding-block: 12px; border-top: 2px dashed var(--line); }
+  .delivery:first-child { border-top: 0; padding-top: 6px; }
+  .delivery:last-child { padding-bottom: 0; }
+  .delivery-title { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font: 700 17px/1.2 var(--pixel); }
+  .delivery-status { font: 500 13px/1 var(--pixel); color: var(--rift); }
+  .delivery.next .delivery-status { color: var(--dim); }
+  .delivery-what { font-size: 15px; line-height: 1.5; color: var(--dim); margin-top: 6px; }
+
+  /* Projects */
+  .featured { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 28px; padding: clamp(18px, 3vw, 28px); align-items: start; }
+  @media (max-width: 980px) { .featured { grid-template-columns: 1fr; } }
+  .featured :global(.px-game .game-screen) { box-shadow: 0 0 0 var(--px) var(--edge); background: var(--edge); }
+  .featured :global(.px-game .game-play) { background: linear-gradient(transparent 40%, rgb(7 17 15 / 0.65)); align-items: end; padding-bottom: 22px; }
+  .featured :global(.px-game .game-play-label) {
+    font: 700 22px/1 var(--pixel); color: #2a1600; background: var(--gold); padding: 14px 22px;
+    box-shadow: 0 -4px 0 0 var(--edge), 0 4px 0 0 var(--edge), -4px 0 0 0 var(--edge), 4px 0 0 0 var(--edge), inset 0 -4px 0 0 var(--gold-2);
+  }
+  .featured :global(.px-game .game-play-label)::before { content: '▶ '; }
+  .featured :global(.px-game .game-play:hover .game-play-label) { background: #ffbb45; }
+  .featured :global(.px-game .game-hint) { font-size: 12.5px; color: var(--dim); margin-top: 14px; line-height: 1.45; }
+  .featured-text { display: flex; flex-direction: column; gap: 14px; }
+  .featured h3 { font-size: clamp(30px, 3.4vw, 40px); margin-top: -6px; }
+  .tagline { font-size: 18px; line-height: 1.45; }
+  .loot { display: flex; flex-wrap: wrap; gap: 8px; }
+  .loot li { font: 500 15px/1 var(--pixel); color: var(--gold); padding: 7px 10px; background: var(--night-2); box-shadow: inset 0 0 0 2px #3c4f2a; }
+  .did { display: grid; gap: 10px; font-size: 15.5px; }
+  .did li { padding-left: 22px; position: relative; }
+  .did li::before { content: ''; position: absolute; left: 2px; top: 0.6em; width: 8px; height: 8px; background: var(--rift); }
+  .mini-logos { display: flex; flex-wrap: wrap; gap: 8px; }
+  .mini-logos li { color: var(--edge); display: grid; place-items: center; min-width: 36px; height: 36px; padding-inline: 4px; background: var(--bone); box-shadow: 0 0 0 2px var(--edge); }
+  .mini-logos li :global(.logo-text) { font-family: var(--pixel); width: auto; font-size: 11px; }
+  .links { display: flex; gap: 18px; font: 600 17px/1 var(--pixel); }
+  .links a::after { content: ' ↗'; }
+  .private { font-size: 14.5px; color: var(--dim); }
+
+  .sub-title { font-size: 24px; margin: 48px 0 18px; }
+  .quests { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  @media (max-width: 860px) { .quests { grid-template-columns: 1fr; } }
+  .quest { display: flex; flex-direction: column; gap: 12px; padding: clamp(18px, 2.6vw, 26px); }
+  .quest h4 { font: 700 26px/1.1 var(--pixel); }
+  .quest-role { font-size: 15px; }
+  .quest-role span { font: 500 15px/1 var(--pixel); color: var(--gold); margin-right: 6px; }
+  summary { cursor: pointer; width: fit-content; font: 600 16px/1.2 var(--pixel); }
+  summary::marker { color: var(--gold); }
+  details[open] summary { margin-bottom: 10px; }
+  .quest-foot { margin-top: auto; padding-top: 6px; display: grid; gap: 12px; }
+  .also-line { margin-top: 28px; color: var(--dim); font-size: 15.5px; }
+  .also-line strong { font: 600 17px/1 var(--pixel); color: var(--gold); margin-right: 8px; }
+
+  /* Inventory */
+  .lede { color: var(--dim); max-width: 62ch; margin: -14px 0 28px; }
+  .inventory { padding: clamp(18px, 3vw, 32px); display: grid; gap: 28px; }
+  .bag h3 { font: 600 19px/1 var(--pixel); color: var(--gold); margin-bottom: 14px; }
+  .bag ul:not(.methods) { display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 14px 10px; }
+  .slot { position: relative; display: grid; justify-items: center; align-content: start; gap: 8px; cursor: default; outline-offset: 2px; }
+  .slot-box { display: grid; place-items: center; width: 60px; height: 60px; color: var(--edge); background: var(--bone); box-shadow: 0 0 0 3px var(--gold), 0 0 0 6px var(--edge); }
+  .slot-box :global(.logo-text) { font-family: var(--pixel); width: auto; font-size: 14px; }
+  .slot-name { font-size: 13.5px; line-height: 1.2; text-align: center; }
+  .slot[tabindex]:hover .slot-box, .slot:focus-visible .slot-box { transform: translateY(-3px); }
+  .tip {
+    position: absolute; bottom: calc(100% + 10px); left: 50%; transform: translateX(-50%);
+    width: max-content; max-width: 230px; padding: 8px 10px; z-index: 5;
+    font: 500 14px/1.3 var(--pixel); color: var(--bone); background: var(--edge);
+    box-shadow: 0 0 0 2px var(--gold);
+    pointer-events: none; visibility: hidden;
+  }
+  .slot:hover .tip, .slot:focus-visible .tip { visibility: visible; }
+  .methods { display: flex; flex-wrap: wrap; gap: 10px; }
+  .methods li { font: 500 16px/1 var(--pixel); padding: 10px 12px; background: var(--night-2); box-shadow: inset 0 0 0 2px var(--line); }
+
+  /* Level map */
+  .levels { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0 14px; position: relative; padding-top: 4px; }
+  .levels::before { content: ''; position: absolute; left: 12px; right: 12px; top: 14px; height: 4px; background: repeating-linear-gradient(90deg, var(--dim) 0 8px, transparent 8px 14px); opacity: 0.6; }
+  .level { position: relative; padding-top: 40px; }
+  .level-node { position: absolute; top: 2px; left: 0; width: 28px; height: 28px; background: var(--leaf); box-shadow: 0 0 0 4px var(--edge), inset 0 -5px 0 rgb(0 0 0 / 0.25); }
+  .level-when { font: 700 17px/1.2 var(--pixel); color: var(--leaf); }
+  .level-title { font: 600 17px/1.25 var(--pixel); margin-top: 6px; }
+  .level-where { font-size: 14.5px; color: var(--dim); line-height: 1.4; margin-top: 4px; }
+  .goal .level-node { background: var(--gold); box-shadow: 0 0 0 4px var(--edge), inset 0 -5px 0 var(--gold-2); }
+  .goal .level-when, .level-goal { color: var(--gold); }
+  .level-goal { font: 500 13px/1 var(--pixel); margin-top: 4px; }
+  .goal ~ .level .level-node { background: #34465a; box-shadow: 0 0 0 4px var(--edge); }
+  .goal ~ .level .level-when { color: var(--dim); }
+  @media (prefers-reduced-motion: no-preference) { .goal .level-node { animation: pulse 1s steps(1) infinite; } }
+  @media (max-width: 980px) {
+    .levels { grid-template-columns: 1fr; gap: 24px; padding-left: 44px; }
+    .levels::before { left: 12px; right: auto; top: 0; bottom: 0; width: 4px; height: auto; background: repeating-linear-gradient(180deg, var(--dim) 0 8px, transparent 8px 14px); }
+    .level { padding-top: 0; }
+    .level-node { left: -44px; top: 0; }
+  }
+  .interests { margin-top: 48px; }
+  .interests h3 { font-size: 22px; margin-bottom: 14px; }
+  .interests ul { display: flex; flex-wrap: wrap; gap: 10px; }
+  .interests li { font-size: 15.5px; padding: 8px 12px; background: var(--panel); box-shadow: 0 0 0 2px var(--edge); }
+
+  /* Dialogue */
+  .dialogue { display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: end; }
+  @media (max-width: 680px) { .dialogue { grid-template-columns: 1fr; } .dialogue-portrait { justify-self: start; } }
+  .dialogue-portrait { padding: 16px; background: var(--panel-2); }
+  .dialogue-box { padding: 40px clamp(20px, 3vw, 40px) 30px; background: #101c27; }
+  .speaker {
+    position: absolute; top: -18px; left: 20px; padding: 8px 14px;
+    font: 700 18px/1 var(--pixel); color: #2a1600; background: var(--gold);
+    box-shadow: 0 0 0 var(--px) var(--edge);
+  }
+  .say-title { font-size: clamp(30px, 4vw, 44px); margin-bottom: 12px; }
+  .say { font-size: clamp(18px, 1.9vw, 21px); line-height: 1.5; max-width: 56ch; }
+  .choices { display: grid; gap: 4px; margin-top: 22px; }
+  .choices a {
+    display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 8px 10px 8px 30px; position: relative;
+    font: 600 20px/1.2 var(--pixel); color: var(--bone) !important; text-decoration: none;
+  }
+  .choices a::before { content: '▶'; position: absolute; left: 6px; color: var(--gold); visibility: hidden; }
+  .choices a:hover, .choices a:focus-visible { background: var(--panel-2); }
+  .choices a:hover::before, .choices a:focus-visible::before { visibility: visible; }
+  .choices li:first-child a::before { visibility: visible; }
+  .dim { font: 400 15px/1.2 var(--body); color: var(--dim); }
+
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-block: 28px 44px; color: var(--dim); font-size: 14px; border-top: var(--px) solid var(--edge); }
+</style>

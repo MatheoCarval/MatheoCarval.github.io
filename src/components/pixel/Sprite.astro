@@ -1,0 +1,38 @@
+---
+// Draws pixel art from rows of characters. Each character is a palette key; '.' is empty.
+interface Props {
+  rows: string[];
+  palette: Record<string, string>;
+  /** Rendered size of one pixel, in CSS pixels. */
+  scale?: number;
+  class?: string;
+  label?: string;
+}
+const { rows, palette, scale = 4, class: className, label } = Astro.props;
+const w = Math.max(...rows.map((r) => r.length));
+const h = rows.length;
+const rects: { x: number; y: number; w: number; fill: string }[] = [];
+rows.forEach((row, y) => {
+  let x = 0;
+  while (x < row.length) {
+    const key = row[x];
+    if (key === '.' || !palette[key]) { x++; continue; }
+    let run = 1;
+    while (row[x + run] === key) run++;
+    rects.push({ x, y, w: run, fill: palette[key] });
+    x += run;
+  }
+});
+---
+<svg
+  class={className}
+  viewBox={`0 0 ${w} ${h}`}
+  width={w * scale}
+  height={h * scale}
+  shape-rendering="crispEdges"
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+>
+  {rects.map((r) => <rect x={r.x} y={r.y} width={r.w} height="1" fill={r.fill} />)}
+</svg>
