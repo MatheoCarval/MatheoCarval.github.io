@@ -41,7 +41,7 @@ export const tools: Record<string, Tool> = Object.fromEntries(
       { id: 'angular', name: 'Angular', color: 'devicon:angular', mono: 'simple-icons:angular' },
       { id: 'nodejs', name: 'Node.js', color: 'devicon:nodejs', mono: 'simple-icons:nodedotjs' },
       { id: 'dotnet', name: '.NET 8', color: 'logos:dotnet', mono: 'simple-icons:dotnet' },
-      { id: 'avalonia', name: 'Avalonia', short: 'Av' },
+      { id: 'avalonia', name: 'Avalonia', mono: 'simple-icons:avaloniaui', brand: '#8b44ac' },
       { id: 'phaser', name: 'Phaser', short: 'Ph' },
       { id: 'unity', name: 'Unity', color: 'devicon:unity', mono: 'simple-icons:unity' },
       { id: 'vite', name: 'Vite', color: 'devicon:vitejs', mono: 'simple-icons:vite' },

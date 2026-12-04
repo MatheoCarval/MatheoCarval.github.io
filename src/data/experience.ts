@@ -33,7 +33,7 @@ export type Job = {
 export const jobs: Job[] = [
   {
     org: 'Hérault Logement',
-    role: { en: 'Data engineering apprentice', fr: 'Apprenti data engineer' },
+    role: { en: 'Software & Data Apprentice', fr: 'Apprenti développeur logiciel et data' },
     period: { en: 'Oct 2025 – now', fr: 'oct. 2025 – aujourd’hui' },
     place: 'Montpellier',
     context: {
@@ -59,10 +59,10 @@ export const jobs: Job[] = [
         title: { en: 'Microsoft 365 usage analytics', fr: 'Analyse de l’usage Microsoft 365' },
         team: 'it',
         what: {
-          en: 'Python extraction from the Microsoft Graph API, a star-schema model and a Power BI report that finds unused Teams and SharePoint storage.',
-          fr: 'Extraction Python via l’API Microsoft Graph, modèle en étoile et rapport Power BI qui repère le stockage Teams et SharePoint inutilisé.',
+          en: 'Python scripts load Microsoft 365 data from the Graph API into AWS S3 and Athena, then a star-schema model and a Power BI report find unused Teams and SharePoint storage.',
+          fr: 'Des scripts Python chargent les données Microsoft 365 de l’API Graph dans AWS S3 et Athena, puis un modèle en étoile et un rapport Power BI repèrent le stockage Teams et SharePoint inutilisé.',
         },
-        tools: ['python', 'msgraph', 'powerbi'],
+        tools: ['python', 'msgraph', 's3', 'athena', 'powerbi'],
         status: 'live',
       },
       {

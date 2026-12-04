@@ -3,8 +3,9 @@ import '@fontsource-variable/schibsted-grotesk';
 import Base from '../../layouts/Base.astro';
 import ToolLogo from '../ToolLogo.astro';
 import GameEmbed from '../GameEmbed.astro';
-import { type Lang, type T, tr, otherLangPath } from '../../data/i18n';
-import { profile, spokenLanguages, path, interests } from '../../data/profile';
+import Tooltips from '../Tooltips.astro';
+import { type Lang, type T, tr, otherLangPath, homePath } from '../../data/i18n';
+import { profile, spokenLanguages, proofs, path, interests } from '../../data/profile';
 import { jobs, jobTools, byTeam, tracks } from '../../data/experience';
 import { projects } from '../../data/projects';
 import { groups as skillGroups, tools, usedIn, methods } from '../../data/stack';
@@ -15,7 +16,10 @@ const { lang } = Astro.props;
 const t = (v: T) => tr(v, lang);
 /** Lowercases only the first letter, so names inside the text keep their capitals. */
 const lcFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
-const base = lang === 'en' ? '/pro/' : '/pro/fr/';
+const base = homePath('pro', lang);
+/** French puts a no-break space before : and ;. */
+const colon = lang === 'fr' ? '\u00a0: ' : ': ';
+const semi = lang === 'fr' ? '\u00a0; ' : '; ';
 
 const [mainJob, ...otherJobs] = jobs;
 const groups = byTeam(mainJob);
@@ -31,8 +35,9 @@ const tip = (id: string) => usedIn(id).map(t).join(', ');
   lang={lang}
   title={`${profile.name} · ${t(profile.role)}`}
   description={t(profile.pitch)}
-  alternates={{ en: '/pro/', fr: '/pro/fr/' }}
+  alternates={{ en: homePath('pro', 'en'), fr: homePath('pro', 'fr') }}
   themeColor="#0B5D4F"
+  image={`/og-${lang}.png`}
 >
   <div class="pro">
     <a class="skip" href="#main">{t(copy.skip)}</a>
@@ -60,8 +65,6 @@ const tip = (id: string) => usedIn(id).map(t).join(', ');
           </div>
           <p class="headline">{t(profile.headline)}</p>
           <p class="intro">{t(profile.intro)}</p>
-        </div>
-        <div class="hero-side">
           <p class="availability"><span class="dot" aria-hidden="true"></span>{t(profile.availabilityLine)}</p>
           <div class="actions">
             <a class="btn solid" href={`mailto:${profile.email}`}>{t(copy.cta.email)}</a>
@@ -69,6 +72,20 @@ const tip = (id: string) => usedIn(id).map(t).join(', ');
             {profile.linkedin && <a class="btn" href={profile.linkedin} rel="me noopener" target="_blank">{copy.cta.linkedin}</a>}
             <a class="btn" href={profile.github} rel="me noopener" target="_blank">{copy.cta.github}</a>
           </div>
+        </div>
+        <div class="hero-side">
+          <p class="proofs-label" id="proofs-label">{t(copy.proofs)}</p>
+          <ol class="proofs" role="list" aria-labelledby="proofs-label">
+            {proofs.map((p, i) => (
+              <li class="proof">
+                <span class="proof-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <div>
+                  <p class="proof-title">{t(p.title)}</p>
+                  <p class="proof-body">{t(p.body)}{p.link && <> <a href={p.link.href}>{t(p.link.label)}</a></>}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
@@ -198,10 +215,7 @@ const tip = (id: string) => usedIn(id).map(t).join(', ');
               <p class="card-tagline">{t(p.tagline)}</p>
               <p class="card-role"><span>{t(copy.projects.role)}</span> {t(p.role)}</p>
               <ul class="chips" role="list">{p.highlights.map((m) => <li>{t(m)}</li>)}</ul>
-              <details>
-                <summary>{t(copy.projects.did)}</summary>
-                <ul class="did">{p.did.map((d) => <li>{t(d)}</li>)}</ul>
-              </details>
+              <ul class="did" aria-label={t(copy.projects.did)}>{p.did.map((d) => <li>{t(d)}</li>)}</ul>
               <div class="card-foot">
                 <ul class="logos" role="list" aria-label={t(copy.projects.stack)}>
                   {p.stack.map((id) => <li><ToolLogo id={id} variant="mono" size={14} /><span>{tools[id].name}</span></li>)}
@@ -217,7 +231,7 @@ const tip = (id: string) => usedIn(id).map(t).join(', ');
         <p class="also-line">
           <strong>{t(copy.projects.also)}</strong>
           {small.map((p, i) => (
-            <span id={p.slug}>{i > 0 && '; '}{t(p.name)}: {lcFirst(t(p.tagline))}{p.period && ` (${t(p.period)})`}</span>
+            <span id={p.slug}>{i > 0 && semi}{t(p.name)}{colon}{lcFirst(t(p.tagline))}{p.period && ` (${t(p.period)})`}</span>
           ))}.
         </p>
       </section>
@@ -235,7 +249,7 @@ const tip = (id: string) => usedIn(id).map(t).join(', ');
                 <h3>{t(g.label)}</h3>
                 <ul role="list">
                   {g.tools.map((id) => (
-                    <li class="tool" tabindex={tip(id) ? 0 : undefined} aria-describedby={tip(id) ? `tip-${g.id}-${id}` : undefined}>
+                    <li class="tool" data-tip-host tabindex={tip(id) ? 0 : undefined} aria-describedby={tip(id) ? `tip-${g.id}-${id}` : undefined}>
                       <ToolLogo id={id} variant="mono" size={28} />
                       <span class="tool-name">{tools[id].name}</span>
                       {tip(id) && <span class="tip" role="tooltip" id={`tip-${g.id}-${id}`}>{tip(id)}</span>}
@@ -284,9 +298,9 @@ const tip = (id: string) => usedIn(id).map(t).join(', ');
           <p class="contact-body">{t(copy.contact.body)}</p>
           <div class="actions">
             <a class="btn light big" href={`mailto:${profile.email}`}>{profile.email}</a>
+            {profile.cv && <a class="btn ghost" href={profile.cv} download>{t(copy.cta.cv)}</a>}
             {profile.linkedin && <a class="btn ghost" href={profile.linkedin} target="_blank" rel="me noopener">{copy.cta.linkedin}</a>}
             <a class="btn ghost" href={profile.github} target="_blank" rel="me noopener">{copy.cta.github}</a>
-            {profile.cv && <a class="btn ghost" href={profile.cv} download>{t(copy.cta.cv)}</a>}
           </div>
         </div>
       </section>
@@ -297,6 +311,7 @@ const tip = (id: string) => usedIn(id).map(t).join(', ');
       <span>{t(copy.footer.built)}</span>
     </footer>
   </div>
+  <Tooltips />
 </Base>
 
 <style>
@@ -359,10 +374,10 @@ const tip = (id: string) => usedIn(id).map(t).join(', ');
   .photo { width: clamp(72px, 8vw, 96px); height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover; }
   h1 { font-size: clamp(52px, 8.4vw, 112px); line-height: 0.9; font-weight: 800; letter-spacing: -0.045em; }
   .headline { font-size: clamp(24px, 2.7vw, 34px); line-height: 1.15; font-weight: 650; letter-spacing: -0.02em; margin-top: 28px; max-width: 24ch; text-wrap: balance; }
-  .intro { color: var(--muted); font-size: 18px; margin-top: 16px; max-width: 56ch; }
+  .intro { color: var(--muted); font-size: 18px; margin-top: 16px; max-width: 56ch; text-wrap: pretty; }
   .availability {
-    display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px 8px 12px;
-    background: var(--tint); border-radius: 999px; font-weight: 600; font-size: 15.5px; line-height: 1.3;
+    display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px 8px 12px; margin-top: 28px;
+    background: var(--tint); border-radius: 999px; font-weight: 600; font-size: 15.5px; line-height: 1.3; text-wrap: balance;
   }
   .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent); flex: none; }
   .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
@@ -373,6 +388,16 @@ const tip = (id: string) => usedIn(id).map(t).join(', ');
   .btn:hover { background: var(--ink); color: var(--paper); }
   .btn.solid { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
   .btn.solid:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+
+  /* Three things to remember, beside the name */
+  .proofs-label { font-size: 13.5px; font-weight: 650; color: var(--muted); margin-bottom: 10px; }
+  .proofs { border-top: 1.5px solid var(--rule); }
+  .proof { display: grid; grid-template-columns: 34px 1fr; gap: 10px; padding-block: 18px; border-bottom: 1.5px solid var(--rule); }
+  .proof-n { font-size: 13.5px; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; line-height: 1.6; }
+  .proof-title { font-weight: 700; font-size: 17px; line-height: 1.35; letter-spacing: -0.01em; }
+  .proof-body { color: var(--muted); font-size: 15.5px; line-height: 1.5; margin-top: 3px; }
+  .proof-body a { color: var(--accent); font-weight: 650; text-underline-offset: 3px; text-decoration-thickness: 1.5px; white-space: nowrap; }
+  .proof-body a::after { content: ' ↓'; }
 
   /* Two tracks */
   .tracks-wrap { padding-bottom: clamp(64px, 8vw, 104px); }
@@ -482,9 +507,7 @@ const tip = (id: string) => usedIn(id).map(t).join(', ');
   .card-tagline { font-size: 17px; line-height: 1.4; margin-top: 8px; }
   .card-role { font-size: 15px; margin-top: 10px; }
   .card-role span { color: var(--muted); }
-  .card details { margin-top: 14px; }
-  .card summary { cursor: pointer; font-weight: 650; font-size: 15px; color: var(--accent); width: fit-content; }
-  .card details .did { margin-top: 10px; }
+  .card .did { margin-top: 16px; font-size: 15px; gap: 6px; }
   .card-foot { margin-top: auto; padding-top: 14px; }
   .card-foot .links { margin-top: 10px; }
   .also-line { margin-top: 28px; color: var(--muted); font-size: 15.5px; max-width: 90ch; }
@@ -498,21 +521,33 @@ const tip = (id: string) => usedIn(id).map(t).join(', ');
   .group:last-child { border-bottom: 1.5px solid var(--rule); }
   @media (max-width: 820px) { .group { grid-template-columns: 1fr; } }
   .group h3 { font-size: 19px; font-weight: 700; letter-spacing: -0.01em; }
-  .group ul:not(.methods) { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 10px; }
+  /* 8 per row on a wide screen, so no logo ends up alone on its row */
+  .group ul:not(.methods) { display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 10px; }
   .tool {
     position: relative; display: grid; justify-items: center; align-content: start; gap: 9px; padding: 15px 6px 12px;
     border-radius: 12px; border: 1.5px solid transparent; background: var(--paper); text-align: center; cursor: default;
+    -webkit-tap-highlight-color: transparent;
   }
   .tool-name { font-size: 13.5px; font-weight: 600; line-height: 1.2; }
-  .tool :global(.logo-text) { font-weight: 800; height: 28px; width: auto; min-width: 28px; font-size: 13px; }
+  /* Tools without a logo get a monogram badge of the same size */
+  .tool :global(.logo-text) {
+    height: 28px; width: auto; min-width: 28px; padding: 0 5px;
+    border: 1.5px solid currentColor; border-radius: 7px; font-size: 11px; font-weight: 800; letter-spacing: 0.02em;
+  }
   .tip {
-    position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%);
-    width: max-content; max-width: 240px; padding: 8px 11px; border-radius: 8px;
+    position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(calc(-50% + var(--dx, 0px)));
+    width: max-content; max-width: min(240px, calc(100vw - 16px)); padding: 8px 11px; border-radius: 8px;
     background: var(--ink); color: var(--paper); font-size: 13px; line-height: 1.35; font-weight: 500;
     pointer-events: none; opacity: 0; visibility: hidden; z-index: 5;
   }
-  .tool:hover .tip, .tool:focus-visible .tip { opacity: 1; visibility: visible; }
-  .tool[tabindex]:hover { border-color: var(--ink); }
+  @media (hover: hover) {
+    .tool:hover .tip { opacity: 1; visibility: visible; }
+    .tool[tabindex]:hover { border-color: var(--ink); }
+  }
+  .tool:focus-visible .tip, .tool[data-open] .tip { opacity: 1; visibility: visible; }
+  .tool[data-open] { border-color: var(--ink); }
+  /* Hidden tooltips still take room: without this, the page gets wider than a phone screen. */
+  #skills { overflow-x: clip; }
   .methods { display: flex; flex-wrap: wrap; gap: 8px; }
   .methods li { background: var(--paper); border-radius: 999px; padding: 7px 14px; font-size: 15px; font-weight: 600; }
   .lang-level { font-weight: 400; color: var(--muted); }

@@ -17,6 +17,7 @@ export const copy = {
     cv: { en: 'Download my CV', fr: 'Télécharger mon CV' },
   },
   languages: { en: 'Languages', fr: 'Langues' },
+  proofs: { en: 'In short', fr: 'En bref' },
   tracks: {
     title: { en: 'What I build', fr: 'Ce que je construis' },
     where: { en: 'Where', fr: 'Où' },
@@ -47,7 +48,7 @@ export const copy = {
       en: 'Private repository. I can walk you through the code on request.',
       fr: 'Dépôt privé. Je peux vous présenter le code sur demande.',
     },
-    play: { en: 'Play it here', fr: 'Y jouer ici' },
+    play: { en: 'Play it here', fr: 'Jouer ici' },
     playHint: {
       en: 'Loads the game inside this page. Click in the game to give it the keyboard.',
       fr: 'Charge le jeu dans cette page. Cliquez dans le jeu pour lui donner le clavier.',
@@ -55,7 +56,7 @@ export const copy = {
   },
   skills: {
     title: { en: 'Skills', fr: 'Compétences' },
-    lede: { en: 'Hover or focus a logo to see where I used it.', fr: 'Survolez un logo pour voir où je l’ai utilisé.' },
+    lede: { en: 'Hover or tap a logo to see where I used it.', fr: 'Survolez ou touchez un logo pour voir où je l’ai utilisé.' },
     methods: { en: 'Methods', fr: 'Méthodes' },
   },
   path: {
@@ -66,8 +67,8 @@ export const copy = {
   contact: {
     title: { en: 'Let’s talk about June 2027', fr: 'Parlons de juin 2027' },
     body: {
-      en: 'I am looking for a software development or data engineering internship abroad, 12 weeks or more. Write to me and I will send you my CV.',
-      fr: 'Je cherche un stage à l’étranger en développement logiciel ou en data engineering, de 12 semaines ou plus. Écrivez-moi et je vous envoie mon CV.',
+      en: 'I am looking for a software development or data engineering internship abroad, 12 weeks or more. My CV is below, and I answer every email.',
+      fr: 'Je cherche un stage à l’étranger en développement logiciel ou en data engineering, de 12 semaines ou plus. Mon CV est ci-dessous, et je réponds à chaque email.',
     },
   },
   footer: {

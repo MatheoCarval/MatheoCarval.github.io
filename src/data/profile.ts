@@ -13,8 +13,8 @@ export const profile = {
     fr: 'Je construis des applications web et des pipelines de données, de la base jusqu’à l’écran.',
   } as T,
   intro: {
-    en: 'Engineering student at CESI. Web developer at IUT Valence, then data engineering apprentice at Hérault Logement.',
-    fr: 'Élève ingénieur au CESI. Développeur web à l’IUT de Valence, puis apprenti data engineer chez Hérault Logement.',
+    en: 'Engineering student at CESI in Montpellier, on a work-study track since 2024.',
+    fr: 'Élève ingénieur au CESI à Montpellier, en alternance depuis 2024.',
   } as T,
   pitch: {
     en: 'Engineering student at CESI on a work-study track. I build web applications with Symfony, React and Go, and data pipelines with Pentaho, Python, AWS and Power BI.',
@@ -26,18 +26,18 @@ export const profile = {
   } as T,
   github: 'https://github.com/MatheoCarval',
   email: 'matheocarval@gmail.com',
-  linkedin: '', // TODO: full URL
-  cv: '', // TODO: put the PDF in /public and write its path, e.g. '/cv-matheo-carval.pdf'
+  linkedin: 'https://www.linkedin.com/in/math%C3%A9o-carval/',
+  cv: '/CV_Matheo_Carval.pdf', // replace public/CV_Matheo_Carval.pdf to update it
   photo: '', // TODO: optional, put a square photo in /public and write its path, e.g. '/img/matheo.jpg'
 };
 
 /** Three things a recruiter should remember, balanced between software and data. */
-export const proofs: { title: T; body: T }[] = [
+export const proofs: { title: T; body: T; link?: { href: string; label: T } }[] = [
   {
     title: { en: 'Two work-study positions', fr: 'Deux alternances' },
     body: {
-      en: 'Web developer at IUT Valence, then data engineering apprentice at Hérault Logement.',
-      fr: 'Développeur web à l’IUT de Valence, puis apprenti data engineer chez Hérault Logement.',
+      en: 'Web developer at IUT Valence, then software & data apprentice at Hérault Logement.',
+      fr: 'Développeur web à l’IUT de Valence, puis apprenti développeur logiciel et data chez Hérault Logement.',
     },
   },
   {
@@ -50,9 +50,10 @@ export const proofs: { title: T; body: T }[] = [
   {
     title: { en: 'A game built alone', fr: 'Un jeu fait seul' },
     body: {
-      en: 'Rift Rogue, in TypeScript with pixel art I draw myself. You can play it on this page.',
-      fr: 'Rift Rogue, en TypeScript avec un pixel art que je dessine moi-même. Jouable sur cette page.',
+      en: 'Rift Rogue, in TypeScript with pixel art I draw myself.',
+      fr: 'Rift Rogue, en TypeScript avec un pixel art que je dessine moi-même.',
     },
+    link: { href: '#rift-rogue', label: { en: 'Playable on this page', fr: 'Jouable sur cette page' } },
   },
 ];
 
@@ -71,7 +72,7 @@ export const path: { when: T; title: T; where: T; goal?: boolean }[] = [
   },
   {
     when: { en: 'Oct 2025', fr: 'oct. 2025' },
-    title: { en: 'Master’s programme in engineering, work-study in data engineering', fr: 'Cycle ingénieur, alternance en data engineering' },
+    title: { en: 'Master’s programme in engineering, software & data work-study', fr: 'Cycle ingénieur, alternance en logiciel et data' },
     where: 'CESI, Hérault Logement',
   },
   {

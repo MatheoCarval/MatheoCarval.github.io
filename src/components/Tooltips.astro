@@ -1,0 +1,60 @@
+---
+// Behaviour for the "where I used it" tooltips of the skills grids.
+// Markup: an element with [data-tip-host] holding a [role="tooltip"].
+// - Each tooltip is shifted so it stays inside the screen (it is centred on its logo by default).
+// - On touch screens there is no hover: a tap opens the tooltip ([data-open]) and a tap elsewhere closes it.
+---
+<script>
+  const hosts = [...document.querySelectorAll<HTMLElement>('[data-tip-host]')];
+  const MARGIN = 8;
+
+  /** Measures each tooltip at its centred position and stores the shift that keeps it on screen. */
+  const placeAll = () => {
+    const width = document.documentElement.clientWidth;
+    for (const host of hosts) {
+      const tip = host.querySelector<HTMLElement>('[role="tooltip"]');
+      if (!tip) continue;
+      tip.style.setProperty('--dx', '0px');
+      const box = tip.getBoundingClientRect();
+      let dx = 0;
+      if (box.left < MARGIN) dx = MARGIN - box.left;
+      else if (box.right > width - MARGIN) dx = width - MARGIN - box.right;
+      tip.style.setProperty('--dx', `${Math.round(dx)}px`);
+    }
+  };
+
+  let open: HTMLElement | null = null;
+  const close = () => {
+    open?.removeAttribute('data-open');
+    open = null;
+  };
+
+  let lastPointer = 'mouse';
+  document.addEventListener('pointerdown', (e) => (lastPointer = e.pointerType), { capture: true });
+
+  for (const host of hosts) {
+    host.addEventListener('click', () => {
+      if (lastPointer === 'mouse') return; // a mouse already shows it on hover
+      const same = open === host;
+      close();
+      if (!same) {
+        host.setAttribute('data-open', '');
+        open = host;
+      }
+    });
+  }
+  document.addEventListener('click', (e) => {
+    if (open && !open.contains(e.target as Node)) close();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') close();
+  });
+
+  let frame = 0;
+  window.addEventListener('resize', () => {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(placeAll);
+  });
+  document.fonts.ready.then(placeAll);
+  placeAll();
+</script>
