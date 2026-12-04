@@ -37,30 +37,20 @@ export const jobs: Job[] = [
     period: { en: 'Oct 2025 – now', fr: 'oct. 2025 – aujourd’hui' },
     place: 'Montpellier',
     context: {
-      en: 'Public housing provider. I work in the software team of the IT department.',
-      fr: 'Bailleur social. Je travaille dans l’équipe logiciel de la DSI.',
+      en: 'Public social housing provider, 10,000+ homes and about 230 staff. I work in the software team of the IT department.',
+      fr: 'Bailleur social, plus de 10 000 logements et environ 230 salariés. Je travaille dans l’équipe logiciel de la DSI.',
     },
     summary: {
-      en: 'I gather needs with business teams, then build the data flows, alerts and reports they use every day.',
-      fr: 'Je recueille les besoins des équipes métier, puis je construis les flux de données, alertes et rapports qu’elles utilisent au quotidien.',
+      en: 'I gather needs with business teams, then build the tools, data flows, alerts and reports they use every day.',
+      fr: 'Je recueille les besoins des équipes métier, puis je construis les outils, flux de données, alertes et rapports qu’elles utilisent au quotidien.',
     },
     deliveries: [
-      {
-        title: { en: 'GLPI and Active Directory data lake', fr: 'Data lake GLPI et Active Directory' },
-        team: 'it',
-        what: {
-          en: 'Pipelines that load GLPI and Active Directory data into AWS S3, queried through Athena and Hive, with a daily supervision report.',
-          fr: 'Pipelines qui chargent les données GLPI et Active Directory dans AWS S3, interrogées via Athena et Hive, avec un rapport de supervision quotidien.',
-        },
-        tools: ['pentaho', 's3', 'athena', 'hive'],
-        status: 'live',
-      },
       {
         title: { en: 'Microsoft 365 usage analytics', fr: 'Analyse de l’usage Microsoft 365' },
         team: 'it',
         what: {
-          en: 'Python scripts load Microsoft 365 data from the Graph API into AWS S3 and Athena, then a star-schema model and a Power BI report find unused Teams and SharePoint storage.',
-          fr: 'Des scripts Python chargent les données Microsoft 365 de l’API Graph dans AWS S3 et Athena, puis un modèle en étoile et un rapport Power BI repèrent le stockage Teams et SharePoint inutilisé.',
+          en: 'Python pipelines load Microsoft 365 data from the Graph API into AWS S3 and Athena. A star-schema model feeds Power BI reports covering 250+ users, which find unused Teams and SharePoint storage.',
+          fr: 'Des pipelines Python chargent les données Microsoft 365 de l’API Graph dans AWS S3 et Athena. Un modèle en étoile alimente des rapports Power BI couvrant plus de 250 utilisateurs, qui repèrent le stockage Teams et SharePoint inutilisé.',
         },
         tools: ['python', 'msgraph', 's3', 'athena', 'powerbi'],
         status: 'live',
@@ -69,8 +59,8 @@ export const jobs: Job[] = [
         title: { en: 'IT service dashboards', fr: 'Tableaux de bord du service informatique' },
         team: 'it',
         what: {
-          en: 'Power BI dashboards and DAX measures on GLPI tickets, contracts and certificates.',
-          fr: 'Tableaux de bord Power BI et mesures DAX sur les tickets, contrats et certificats GLPI.',
+          en: 'Power BI dashboards and DAX measures on GLPI service-desk tickets, contracts and certificates.',
+          fr: 'Tableaux de bord Power BI et mesures DAX sur les tickets du support, contrats et certificats GLPI.',
         },
         tools: ['powerbi', 'glpi'],
         status: 'live',
@@ -79,20 +69,20 @@ export const jobs: Job[] = [
         title: { en: 'System administration', fr: 'Administration système' },
         team: 'it',
         what: {
-          en: 'Debian servers, Docker deployment of a Symfony app with LDAP and PostgreSQL, PowerShell audits of Active Directory.',
-          fr: 'Serveurs Debian, déploiement Docker d’une app Symfony avec LDAP et PostgreSQL, audits Active Directory en PowerShell.',
+          en: 'Debian servers, Docker deployment of a Symfony app with LDAP and PostgreSQL, Active Directory tasks automated in PowerShell.',
+          fr: 'Serveurs Debian, déploiement Docker d’une app Symfony avec LDAP et PostgreSQL, tâches Active Directory automatisées en PowerShell.',
         },
-        tools: ['debian', 'docker', 'symfony', 'powershell'],
+        tools: ['debian', 'docker', 'symfony', 'powershell', 'activedirectory'],
         status: 'live',
       },
       {
-        title: { en: 'Information system map', fr: 'Cartographie du système d’information' },
+        title: { en: 'IT infrastructure map', fr: 'Cartographie de l’infrastructure informatique' },
         team: 'it',
         what: {
-          en: 'A Rust and React tool that maps the information system from GLPI and Entra ID data.',
-          fr: 'Un outil en Rust et React qui cartographie le SI à partir des données GLPI et Entra ID.',
+          en: 'A Rust and React tool that maps the IT infrastructure by consolidating data from the GLPI, Entra ID and Centreon APIs.',
+          fr: 'Un outil en Rust et React qui cartographie l’infrastructure informatique en consolidant les données des API GLPI, Entra ID et Centreon.',
         },
-        tools: ['rust', 'react'],
+        tools: ['rust', 'react', 'glpi', 'entra'],
         status: 'building',
       },
       {
@@ -102,15 +92,15 @@ export const jobs: Job[] = [
           en: 'A Pentaho workflow crosses the HR Excel file with Active Directory and emails the alerts.',
           fr: 'Un workflow Pentaho croise le fichier Excel RH avec l’Active Directory et envoie les alertes par email.',
         },
-        tools: ['pentaho', 'activedirectory', 'excel'],
+        tools: ['pentaho', 'sql', 'activedirectory', 'excel'],
         status: 'live',
       },
       {
         title: { en: 'Move-out inspection alerts', fr: 'Alertes états des lieux' },
         team: 'recovery',
         what: {
-          en: 'A daily alert lists the move-out inspections that reach €1,000 or more.',
-          fr: 'Une alerte quotidienne liste les états des lieux de sortie de 1 000 € ou plus.',
+          en: 'A daily alert lists the move-out inspections that reach €1,000 or more. With the HR alerts, it saves several hours of manual checks each month.',
+          fr: 'Une alerte quotidienne liste les états des lieux de sortie de 1 000 € ou plus. Avec les alertes RH, elle économise plusieurs heures de vérifications manuelles par mois.',
         },
         tools: ['pentaho', 'sql'],
         status: 'live',
@@ -140,16 +130,29 @@ export const jobs: Job[] = [
   },
   {
     org: 'IUT Valence',
-    role: { en: 'Web developer, work-study', fr: 'Développeur web, en alternance' },
-    period: { en: '2024 – 2025', fr: '2024 – 2025' },
+    role: { en: 'Web Developer Apprentice', fr: 'Apprenti développeur web' },
+    period: { en: 'Sep 2024 – Jul 2025', fr: 'sept. 2024 – juil. 2025' },
     place: 'Valence',
-    context: { en: 'University institute of technology.', fr: 'Institut universitaire de technologie.' },
+    context: { en: 'University institute of technology, IT department.', fr: 'Institut universitaire de technologie, service informatique.' },
     summary: {
-      en: 'Specified, built and deployed several Symfony web applications in Scrum, and designed their relational databases.',
-      fr: 'Spécification, développement et déploiement de plusieurs applications web Symfony en Scrum, et conception de leurs bases de données relationnelles.',
+      en: 'Built a grade management app in Symfony and PostgreSQL that replaced linked Excel files, used by 20 teachers for 200 students. Moved the average calculations from page load to data import, and maintained the intranet and a speed-meeting app.',
+      fr: 'Application de gestion des notes en Symfony et PostgreSQL, qui a remplacé des fichiers Excel liés, utilisée par 20 enseignants pour 200 étudiants. Calcul des moyennes déplacé du chargement des pages vers l’import des données, et maintenance de l’intranet et d’une app de speed-meeting.',
     },
     deliveries: [],
-    tools: ['symfony', 'php', 'sql'],
+    tools: ['symfony', 'php', 'postgresql'],
+  },
+  {
+    org: 'Ing’Europ',
+    role: { en: 'Software Developer Intern', fr: 'Stagiaire développeur logiciel' },
+    period: { en: 'Apr – Jun 2024', fr: 'avr. – juin 2024' },
+    place: 'Valence',
+    context: { en: 'Street-lighting department.', fr: 'Service éclairage public.' },
+    summary: {
+      en: 'Rebuilt a street-lighting audit tool in Symfony, with a Python importer for Excel survey data and PDF reports for several municipalities.',
+      fr: 'Refonte d’un outil d’audit de l’éclairage public en Symfony, avec un import Python des relevés Excel et des rapports PDF pour plusieurs communes.',
+    },
+    deliveries: [],
+    tools: ['symfony', 'php', 'python', 'excel'],
   },
 ];
 
@@ -174,8 +177,8 @@ export const tracks: Track[] = [
     id: 'software',
     title: { en: 'Software development', fr: 'Développement logiciel' },
     where: {
-      en: 'IUT Valence, Hérault Logement, CESI projects, Rift Rogue',
-      fr: 'IUT de Valence, Hérault Logement, projets CESI, Rift Rogue',
+      en: 'Hérault Logement, IUT Valence, Ing’Europ, CESI projects, Rift Rogue',
+      fr: 'Hérault Logement, IUT de Valence, Ing’Europ, projets CESI, Rift Rogue',
     },
     stages: [
       {
@@ -187,6 +190,7 @@ export const tracks: Track[] = [
         items: [
           { name: 'Symfony', tool: 'symfony', note: 'PHP' },
           { name: 'Go', tool: 'go' },
+          { name: 'FastAPI', tool: 'fastapi', note: 'Python' },
           { name: '.NET', tool: 'dotnet', note: 'C#' },
           { name: 'Rust', tool: 'rust' },
         ],
@@ -226,18 +230,18 @@ export const tracks: Track[] = [
           { name: 'Pentaho PDI', tool: 'pentaho', note: 'ETL' },
           { name: 'Python', tool: 'python' },
           { name: 'Spark', tool: 'spark' },
+          { name: 'Airflow', tool: 'airflow' },
         ],
       },
       {
         label: { en: 'Data lake', fr: 'Data lake' },
-        items: [{ name: 'AWS S3', tool: 's3' }, { name: 'Athena / Hive', tool: 'athena', note: 'SQL' }],
+        items: [{ name: 'AWS S3', tool: 's3' }, { name: 'Athena', tool: 'athena', note: 'SQL' }, { name: 'Trino', tool: 'trino' }],
       },
       {
         label: { en: 'Delivered', fr: 'Livré' },
         items: [
           { name: { en: 'Email alerts', fr: 'Alertes email' }, icon: 'mail' },
           { name: 'Power BI', tool: 'powerbi', note: 'DAX' },
-          { name: { en: 'Daily reports', fr: 'Rapports quotidiens' }, icon: 'doc' },
         ],
       },
     ],

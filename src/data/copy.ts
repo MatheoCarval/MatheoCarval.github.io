@@ -67,8 +67,8 @@ export const copy = {
   contact: {
     title: { en: 'Let’s talk about June 2027', fr: 'Parlons de juin 2027' },
     body: {
-      en: 'I am looking for a software development or data engineering internship abroad, 12 weeks or more. My CV is below, and I answer every email.',
-      fr: 'Je cherche un stage à l’étranger en développement logiciel ou en data engineering, de 12 semaines ou plus. Mon CV est ci-dessous, et je réponds à chaque email.',
+      en: 'I am looking for a software engineering internship, backend or full-stack, of 12 weeks or more from June 2027. My CV is below, and I answer every email.',
+      fr: 'Je cherche un stage en ingénierie logicielle, backend ou full-stack, de 12 semaines ou plus à partir de juin 2027. Mon CV est ci-dessous, et je réponds à chaque email.',
     },
   },
   footer: {

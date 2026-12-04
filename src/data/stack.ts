@@ -44,6 +44,7 @@ export const tools: Record<string, Tool> = Object.fromEntries(
       { id: 'avalonia', name: 'Avalonia', mono: 'simple-icons:avaloniaui', brand: '#8b44ac' },
       { id: 'phaser', name: 'Phaser', short: 'Ph' },
       { id: 'unity', name: 'Unity', color: 'devicon:unity', mono: 'simple-icons:unity' },
+      { id: 'astro', name: 'Astro', color: 'devicon:astro', mono: 'simple-icons:astro' },
       { id: 'vite', name: 'Vite', color: 'devicon:vitejs', mono: 'simple-icons:vite' },
       { id: 'capacitor', name: 'Capacitor', color: 'devicon:capacitor', mono: 'simple-icons:capacitor' },
       { id: 'fastapi', name: 'FastAPI', color: 'devicon:fastapi', mono: 'simple-icons:fastapi' },
@@ -51,7 +52,6 @@ export const tools: Record<string, Tool> = Object.fromEntries(
       { id: 'postgresql', name: 'PostgreSQL', color: 'devicon:postgresql', mono: 'simple-icons:postgresql' },
       { id: 'mysql', name: 'MySQL', color: 'devicon:mysql', mono: 'simple-icons:mysql' },
       { id: 'sqlserver', name: 'SQL Server', color: 'devicon:microsoftsqlserver', mono: 'simple-icons:microsoftsqlserver' },
-      { id: 'hive', name: 'Hive', mono: 'simple-icons:apachehive' },
       { id: 'athena', name: 'Athena', color: 'logos:aws-athena', short: 'Ath' },
       // Data and BI
       { id: 'pentaho', name: 'Pentaho PDI', short: 'PDI' },
@@ -85,22 +85,22 @@ export const groups: Group[] = [
   {
     id: 'languages',
     label: { en: 'Languages', fr: 'Langages' },
-    tools: ['python', 'sql', 'php', 'typescript', 'javascript', 'csharp', 'java', 'go', 'rust', 'bash', 'powershell', 'html', 'css', 'c', 'cpp'],
+    tools: ['python', 'go', 'rust', 'typescript', 'javascript', 'php', 'java', 'csharp', 'c', 'cpp', 'sql', 'bash', 'powershell', 'html', 'css'],
   },
   {
     id: 'frameworks',
     label: { en: 'Frameworks', fr: 'Frameworks' },
-    tools: ['symfony', 'react', 'angular', 'nodejs', 'dotnet', 'avalonia', 'phaser', 'unity'],
+    tools: ['symfony', 'react', 'angular', 'astro', 'fastapi', 'dotnet', 'nodejs', 'avalonia', 'phaser', 'unity'],
   },
   {
     id: 'databases',
     label: { en: 'Databases', fr: 'Bases de données' },
-    tools: ['postgresql', 'mysql', 'sqlserver', 'hive', 'athena'],
+    tools: ['postgresql', 'mysql', 'sqlserver', 'athena'],
   },
   {
     id: 'data',
     label: { en: 'Data and BI', fr: 'Data et BI' },
-    tools: ['pentaho', 's3', 'msgraph', 'powerbi', 'spark', 'excel'],
+    tools: ['s3', 'spark', 'airflow', 'trino', 'powerbi', 'pentaho', 'msgraph', 'excel'],
   },
   {
     id: 'systems',
@@ -110,6 +110,9 @@ export const groups: Group[] = [
 ];
 
 export const methods: { label: T }[] = [
+  { label: 'CI/CD' },
+  { label: { en: 'Unit and integration testing', fr: 'Tests unitaires et d’intégration' } },
+  { label: { en: 'REST APIs', fr: 'API REST' } },
   { label: 'Scrum' },
   { label: { en: 'Requirements gathering', fr: 'Recueil du besoin' } },
   { label: 'UML / PlantUML' },

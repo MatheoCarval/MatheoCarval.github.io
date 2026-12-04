@@ -5,28 +5,28 @@ import type { T } from './i18n';
 export const profile = {
   name: 'Mathéo Carval',
   role: {
-    en: 'Software development & data engineering',
-    fr: 'Développement logiciel et data engineering',
+    en: 'Software engineering · Backend & full-stack',
+    fr: 'Ingénierie logicielle · Backend et full-stack',
   } as T,
   headline: {
-    en: 'I build web apps and data pipelines, from the database to the screen.',
-    fr: 'Je construis des applications web et des pipelines de données, de la base jusqu’à l’écran.',
+    en: 'I build backend services, data pipelines and web apps, and ship them to production.',
+    fr: 'Je construis des services backend, des pipelines de données et des applications web, et je les mets en production.',
   } as T,
   intro: {
-    en: 'Engineering student at CESI in Montpellier, on a work-study track since 2024.',
-    fr: 'Élève ingénieur au CESI à Montpellier, en alternance depuis 2024.',
+    en: 'Engineering student at CESI in Montpellier, with more than two years of work-study experience.',
+    fr: 'Élève ingénieur au CESI à Montpellier, avec plus de deux ans d’expérience en alternance.',
   } as T,
   pitch: {
-    en: 'Engineering student at CESI on a work-study track. I build web applications with Symfony, React and Go, and data pipelines with Pentaho, Python, AWS and Power BI.',
-    fr: 'Élève ingénieur au CESI en alternance. Je développe des applications web en Symfony, React et Go, et des pipelines de données avec Pentaho, Python, AWS et Power BI.',
+    en: 'Engineering student with 2+ years of work-study experience shipping backend services, data pipelines and web apps to production. Python, Go, Rust, TypeScript and Symfony, plus testing, CI/CD, Docker and AWS.',
+    fr: 'Élève ingénieur avec plus de deux ans d’alternance à mettre en production des services backend, des pipelines de données et des applications web. Python, Go, Rust, TypeScript et Symfony, avec tests, CI/CD, Docker et AWS.',
   } as T,
   availabilityLine: {
-    en: 'Available June 2027 for an internship abroad, 12 weeks or more',
-    fr: 'Disponible en juin 2027 pour un stage à l’étranger, 12 semaines ou plus',
+    en: 'Available June 2027 for a 12+ week internship, school agreement provided',
+    fr: 'Disponible en juin 2027 pour un stage de 12 semaines ou plus, convention de stage fournie',
   } as T,
   github: 'https://github.com/MatheoCarval',
   email: 'matheocarval@gmail.com',
-  linkedin: 'https://www.linkedin.com/in/math%C3%A9o-carval/',
+  linkedin: 'https://www.linkedin.com/in/matheo-carval/',
   cv: '/CV_Matheo_Carval.pdf', // replace public/CV_Matheo_Carval.pdf to update it
   photo: '', // TODO: optional, put a square photo in /public and write its path, e.g. '/img/matheo.jpg'
 };
@@ -34,17 +34,17 @@ export const profile = {
 /** Three things a recruiter should remember, balanced between software and data. */
 export const proofs: { title: T; body: T; link?: { href: string; label: T } }[] = [
   {
-    title: { en: 'Two work-study positions', fr: 'Deux alternances' },
+    title: { en: '2+ years of work-study', fr: 'Plus de 2 ans d’alternance' },
     body: {
-      en: 'Web developer at IUT Valence, then software & data apprentice at Hérault Logement.',
-      fr: 'Développeur web à l’IUT de Valence, puis apprenti développeur logiciel et data chez Hérault Logement.',
+      en: 'Software & data apprentice at Hérault Logement, after a year as web developer apprentice at IUT Valence.',
+      fr: 'Apprenti développeur logiciel et data chez Hérault Logement, après un an comme apprenti développeur web à l’IUT de Valence.',
     },
   },
   {
-    title: { en: 'Software and data, both', fr: 'Logiciel et data, les deux' },
+    title: { en: 'Backend, tested and shipped', fr: 'Du backend testé et livré' },
     body: {
-      en: 'Symfony, React and Go apps on one side; ETL pipelines, an AWS data lake and Power BI on the other.',
-      fr: 'Des apps Symfony, React et Go d’un côté ; des pipelines ETL, un data lake AWS et Power BI de l’autre.',
+      en: 'Go and FastAPI services, Python pipelines into AWS, with tests, CI/CD and Docker.',
+      fr: 'Services Go et FastAPI, pipelines Python vers AWS, avec tests, CI/CD et Docker.',
     },
   },
   {
@@ -60,19 +60,26 @@ export const proofs: { title: T; body: T; link?: { href: string; label: T } }[] 
 /** Studies and jobs in order, ending with what I am looking for. Degree names are the international equivalents. */
 export const path: { when: T; title: T; where: T; goal?: boolean }[] = [
   {
-    when: '2022',
-    title: { en: 'High school diploma, with honours', fr: 'Diplôme de fin d’études secondaires, avec mention' },
-    where: 'Valence',
+    when: { en: 'Apr 2024', fr: 'avr. 2024' },
+    title: { en: 'Software developer intern', fr: 'Stagiaire développeur logiciel' },
+    where: 'Ing’Europ, Valence',
   },
-  { when: '2024', title: { en: 'Web developer, work-study', fr: 'Développeur web en alternance' }, where: 'IUT Valence' },
+  {
+    when: { en: 'Sep 2024', fr: 'sept. 2024' },
+    title: { en: 'Web developer apprentice', fr: 'Apprenti développeur web' },
+    where: 'IUT Valence',
+  },
   {
     when: '2025',
-    title: { en: 'Bachelor’s degree in Computer Science', fr: 'Bachelor en informatique' },
-    where: 'IUT Valence, Université Grenoble Alpes',
+    title: { en: 'Bachelor’s in Computer Science', fr: 'Bachelor en informatique' },
+    where: {
+      en: 'IUT Valence, Université Grenoble Alpes. BUT, 3‑year national degree.',
+      fr: 'IUT de Valence, Université Grenoble Alpes. BUT, diplôme national en 3 ans.',
+    },
   },
   {
     when: { en: 'Oct 2025', fr: 'oct. 2025' },
-    title: { en: 'Master’s programme in engineering, software & data work-study', fr: 'Cycle ingénieur, alternance en logiciel et data' },
+    title: { en: 'Engineering programme, software & data work-study', fr: 'Cycle ingénieur, alternance en logiciel et data' },
     where: 'CESI, Hérault Logement',
   },
   {
@@ -83,15 +90,15 @@ export const path: { when: T; title: T; where: T; goal?: boolean }[] = [
   },
   {
     when: '2028',
-    title: { en: 'Master’s degree in Computer Science Engineering', fr: 'Diplôme d’ingénieur en informatique, grade de master' },
-    where: 'CESI',
+    title: { en: 'Diplôme d’Ingénieur in Computer Science', fr: 'Diplôme d’ingénieur en informatique' },
+    where: { en: 'CESI. Master’s level, CTI-accredited.', fr: 'CESI. Grade de master, habilité CTI.' },
   },
 ];
 
 export const spokenLanguages: { name: T; level: T }[] = [
   { name: { en: 'French', fr: 'Français' }, level: { en: 'native', fr: 'langue maternelle' } },
-  { name: { en: 'English', fr: 'Anglais' }, level: { en: 'professional working', fr: 'professionnel' } },
-  { name: { en: 'Spanish', fr: 'Espagnol' }, level: { en: 'intermediate', fr: 'intermédiaire' } },
+  { name: { en: 'English', fr: 'Anglais' }, level: { en: 'professional working, B2', fr: 'professionnel, B2' } },
+  { name: { en: 'Spanish', fr: 'Espagnol' }, level: { en: 'conversational, B1', fr: 'conversationnel, B1' } },
 ];
 
 export const interests: T[] = [

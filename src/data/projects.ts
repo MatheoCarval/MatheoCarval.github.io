@@ -70,6 +70,43 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: 'chu-lakehouse',
+    name: { en: 'Hospital Data Lakehouse', fr: 'Lakehouse de données hospitalières' },
+    tagline: {
+      en: 'A healthcare data warehouse and decision dashboard',
+      fr: 'Un entrepôt de données de santé et un tableau de bord décisionnel',
+    },
+    period: { en: 'Oct – Nov 2026', fr: 'oct. – nov. 2026' },
+    context: CESI({ en: 'Big Data', fr: 'Big Data' }),
+    team: { en: 'Team of 4', fr: 'Équipe de 4' },
+    role: { en: 'Project setup, API and dashboard', fr: 'Mise en place du projet, API et tableau de bord' },
+    stack: ['python', 'spark', 'airflow', 'trino', 'fastapi', 'react', 'docker'],
+    highlights: [
+      { en: '25 million records', fr: '25 millions d’enregistrements' },
+      { en: '8 health indicators', fr: '8 indicateurs de santé' },
+      { en: '3 user roles', fr: '3 rôles utilisateurs' },
+    ],
+    did: [
+      {
+        en: 'Set up the repository and its conventions, and wrote the backlog the team worked from.',
+        fr: 'Mise en place du dépôt et de ses conventions, et rédaction du backlog de l’équipe.',
+      },
+      {
+        en: 'Authenticated REST API in FastAPI over Trino, with the endpoints behind the 8 indicators.',
+        fr: 'API REST authentifiée en FastAPI au-dessus de Trino, avec les endpoints des 8 indicateurs.',
+      },
+      {
+        en: 'React dashboard with a colour-blind-safe palette, sortable tables, quick search and keyboard access.',
+        fr: 'Tableau de bord React avec palette adaptée aux daltoniens, tableaux triables, recherche rapide et navigation au clavier.',
+      },
+      {
+        en: 'Production setup: roles for clinicians, management and engineers, and HTTPS.',
+        fr: 'Mise en production : rôles pour les soignants, la direction et les ingénieurs, et HTTPS.',
+      },
+    ],
+    links: [{ label: { en: 'Repository', fr: 'Dépôt' }, href: 'https://github.com/MatheoCarval/Big-Data' }],
+  },
+  {
     slug: 'breezy',
     name: 'Breezy',
     tagline: {
@@ -84,7 +121,7 @@ export const projects: Project[] = [
     highlights: [
       { en: 'Go microservices', fr: 'Microservices Go' },
       { en: 'Web, Android and iOS', fr: 'Web, Android et iOS' },
-      { en: 'French and English', fr: 'Français et anglais' },
+      { en: 'Tests and CI/CD', fr: 'Tests et CI/CD' },
     ],
     did: [
       {
@@ -100,48 +137,11 @@ export const projects: Project[] = [
         fr: 'Builds automatisés des apps Android et iOS avec Capacitor.',
       },
       {
-        en: 'API tests, and fixes to the Docker and deployment setup.',
-        fr: 'Tests de l’API, et corrections de la configuration Docker et du déploiement.',
+        en: 'API tests and a CI/CD pipeline, plus fixes to the Docker and deployment setup.',
+        fr: 'Tests de l’API et pipeline CI/CD, plus corrections de la configuration Docker et du déploiement.',
       },
     ],
     links: [],
-  },
-  {
-    slug: 'chu-lakehouse',
-    name: 'CHU Lakehouse',
-    tagline: {
-      en: 'A healthcare data warehouse and decision dashboard',
-      fr: 'Un entrepôt de données de santé et un tableau de bord décisionnel',
-    },
-    period: { en: 'Oct – Nov 2026', fr: 'oct. – nov. 2026' },
-    context: CESI({ en: 'Big Data', fr: 'Big Data' }),
-    team: { en: 'Team of 4', fr: 'Équipe de 4' },
-    role: { en: 'Project setup, API and dashboard', fr: 'Mise en place du projet, API et tableau de bord' },
-    stack: ['python', 'spark', 'airflow', 'trino', 'fastapi', 'react', 'docker'],
-    highlights: [
-      { en: '25 million rows', fr: '25 millions de lignes' },
-      { en: '8 health indicators', fr: '8 indicateurs de santé' },
-      { en: '3 user roles', fr: '3 rôles utilisateurs' },
-    ],
-    did: [
-      {
-        en: 'Set up the repository and its conventions, and wrote the backlog the team worked from.',
-        fr: 'Mise en place du dépôt et de ses conventions, et rédaction du backlog de l’équipe.',
-      },
-      {
-        en: 'FastAPI layer over Trino: authentication and the endpoints behind the 8 indicators.',
-        fr: 'Couche FastAPI au-dessus de Trino : authentification et endpoints des 8 indicateurs.',
-      },
-      {
-        en: 'React dashboard with a colour-blind-safe palette, sortable tables, quick search and keyboard access.',
-        fr: 'Tableau de bord React avec palette adaptée aux daltoniens, tableaux triables, recherche rapide et navigation au clavier.',
-      },
-      {
-        en: 'Production setup: roles for clinicians, management and engineers, and HTTPS.',
-        fr: 'Mise en production : rôles pour les soignants, la direction et les ingénieurs, et HTTPS.',
-      },
-    ],
-    links: [{ label: { en: 'Repository', fr: 'Dépôt' }, href: 'https://github.com/MatheoCarval/Big-Data' }],
   },
   {
     slug: 'easysave',
@@ -176,6 +176,10 @@ export const projects: Project[] = [
       {
         en: 'A reusable logging library: daily JSON and XML logs with rotation, and remote logging with a local fallback.',
         fr: 'Une bibliothèque de journalisation réutilisable : journaux quotidiens JSON et XML avec rotation, et journalisation distante avec repli local.',
+      },
+      {
+        en: 'All of it covered by unit tests that run in CI.',
+        fr: 'Le tout couvert par des tests unitaires lancés en CI.',
       },
     ],
     links: [{ label: { en: 'Repository', fr: 'Dépôt' }, href: 'https://github.com/MatheoCarval/Projet-EasySave' }],
